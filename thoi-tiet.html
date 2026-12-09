@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thời tiết | Báo Điện Tử</title>
+  <meta name="description" content="Thời tiết cập nhật trực tiếp tại sáu thành phố và dự báo bảy ngày, dữ liệu từ Open-Meteo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;0,8..60,800;0,8..60,900;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true"><i></i><i></i></div>
+  <div class="progress"></div>
+  <div class="curtain" aria-hidden="true"><i class="c1"></i><i class="c2"><span>Báo Điện Tử</span></i></div>
+
+  <header class="site">
+    <div class="topbar"><div class="wrap"><span id="today" class="today"></span><span id="wx-mini" class="wx-mini" hidden></span></div></div>
+    <div class="masthead wrap">
+      <a class="brand" href="index.html">Báo Điện Tử</a>
+      <p class="slogan">Kết nối tri thức – Kiến tạo tương lai</p>
+    </div>
+  </header>
+
+  <nav class="mainnav" aria-label="Chuyên mục">
+    <div class="wrap navin">
+      <button class="burger" aria-expanded="false" aria-controls="menu">Chuyên mục ☰</button>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Thời sự</a></li>
+        <li><a href="quoc-te.html">Quốc tế</a></li>
+        <li><a href="giai-tri.html">Giải trí</a></li>
+        <li><a href="the-thao.html">Thể thao</a></li>
+        <li><a href="thoi-tiet.html" class="active">Thời tiết</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="ticker">
+    <div class="wrap">
+      <span class="ticker-label">Tin mới</span>
+      <div class="ticker-view"><div class="ticker-track">
+        <a href="index.html#tphcm">TP.HCM lần đầu thu ngân sách vượt 1 triệu tỉ đồng</a>
+        <a href="index.html#robot">VinDynamics xuất xưởng robot hình người Dyno đầu tiên</a>
+        <a href="quoc-te.html#lilly">Retatrutide vượt Zepbound sau 80 tuần thử nghiệm</a>
+        <a href="the-thao.html">Champions League: 9 trận trong đêm nay, Barcelona gặp Man City lúc 03:00</a>
+        <a href="thoi-tiet.html">Dự báo Hà Nội trở lạnh từ ngày 10/12</a>
+      </div></div>
+    </div>
+  </div>
+
+  <section class="pagehead">
+    <div class="wrap">
+      <p class="kicker">Chuyên mục</p>
+      <h1><span class="mask"><span>Thời tiết</span></span></h1>
+      <p class="lede">Số liệu được tải trực tiếp mỗi lần mở trang, cho sáu thành phố và dự báo bảy ngày.</p>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="section wrap">
+      <div class="sec-head"><h2>Hôm nay tại sáu thành phố</h2><p id="wx-stamp">Đang tải dữ liệu…</p></div>
+      <div class="wgrid" id="wx-cards" aria-live="polite"></div>
+      <noscript><p class="wmsg">Cần bật JavaScript để xem thời tiết trực tiếp.</p></noscript>
+    </section>
+
+    <section class="section wrap" style="padding-top:0">
+      <div class="sec-head"><h2>Dự báo bảy ngày</h2><p>Chọn thành phố ở trên để đổi</p></div>
+      <div class="wdetail" id="wx-detail"></div>
+      <p class="credit">Dữ liệu thời tiết: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (giấy phép CC BY 4.0).</p>
+    </section>
+
+    <section class="section wrap" style="padding-top:0">
+      <div class="split">
+        <article class="story reveal" id="hanoi-lanh">
+          <p class="meta">Thời tiết · Số liệu tại thời điểm viết bài, tối 8/12/2026</p>
+          <h3 style="font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.14;margin:8px 0 14px">Hà Nội: nắng ấm hôm nay, trở lạnh từ ngày 10/12</h3>
+          <p>Theo dữ liệu dự báo tại thời điểm viết bài, Hà Nội ngày 8/12 có nhiệt độ cao nhất khoảng 31,5°C và thấp nhất khoảng 22,9°C. Ngày 9/12 nhiệt độ cao nhất giảm nhẹ còn khoảng 30,4°C, thấp nhất khoảng 18,8°C.</p>
+          <p>Từ ngày 10/12, nhiệt độ giảm mạnh: cao nhất khoảng 19,4°C, thấp nhất khoảng 16,3°C. Mức này duy trì trong những ngày sau đó, với cao nhất từ 19°C đến 20°C vào 11–12/12 và dao động 19–25°C đến 15/12.</p>
+          <p class="src">Đây là số liệu chụp tại một thời điểm. Bảng dự báo trực tiếp phía trên luôn cập nhật theo lần tải trang.</p>
+        </article>
+        <figure class="reveal">
+          <div class="herofig"><img src="anh-bao/thoi-tiet.jpg" alt="Đồ họa dự báo thời tiết các vùng với nền xanh" loading="lazy"></div>
+          <figcaption class="cap">Đồ họa dự báo thời tiết của báo Tuổi Trẻ do người thực hiện cung cấp. Các con số trong đồ họa có thể khác với dự báo hôm nay.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="nextpage"><a href="index.html">Quay lại trang chủ: Thời sự <span class="arrow">→</span></a></div>
+
+  <dialog class="reader" id="reader" aria-label="Đọc bài">
+    <button class="reader-close" type="button" aria-label="Đóng bài">×</button>
+    <div class="reader-in"><div class="reader-content"></div></div>
+  </dialog>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand" href="index.html">Báo Điện Tử</a>
+          <p>Đồ án học phần. Nội dung tin được viết lại từ các nguồn ghi ở cuối mỗi bài. Ảnh do người thực hiện cung cấp, ảnh minh họa đã được ghi chú.</p>
+        </div>
+        <ul>
+          <li><a href="index.html">Thời sự</a></li>
+          <li><a href="quoc-te.html">Quốc tế</a></li>
+          <li><a href="giai-tri.html">Giải trí</a></li>
+          <li><a href="the-thao.html">Thể thao</a></li>
+          <li><a href="thoi-tiet.html">Thời tiết</a></li>
+        </ul>
+      </div>
+      <p class="copy">© 2026 Nguyễn Việt Hoàng, khoa Công nghệ thông tin, Trường Đại học Hải Phòng.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
